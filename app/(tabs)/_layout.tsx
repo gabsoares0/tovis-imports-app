@@ -1,33 +1,50 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Ionicons } from '@expo/vector-icons';
+import CartBadge from '@/components/cart/CartBadge';
+import { useCart } from '@/hooks/useCart';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { totalItems } = useCart();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: {
+          backgroundColor: '#0A0A0A',
+          borderTopColor: '#1E1E1E',
+          height: 60,
+          paddingBottom: 8,
+        },
+        tabBarActiveTintColor: '#C9A84C',
+        tabBarInactiveTintColor: '#6B6B6B',
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Início',
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="storefront-outline" size={26} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="catalog"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Catálogo',
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="grid-outline" size={26} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="cart"
+        options={{
+          title: 'Carrinho',
+          tabBarIcon: ({ color }) => <CartBadge color={color} count={totalItems} />,
         }}
       />
     </Tabs>
